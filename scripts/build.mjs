@@ -20,6 +20,7 @@ const fonts = ['@fontsource-variable/dm-sans', '@fontsource/instrument-serif']
 const files = [
   ['node_modules/' + fonts[0] + '/files/dm-sans-latin-standard-normal.woff2', 'dm.woff2'],
   ['node_modules/' + fonts[1] + '/files/instrument-serif-latin-400-italic.woff2', 'serif.woff2'],
+  ['src/screens/fi3ld.png', 'fi3ld.png'], ['src/screens/rule-one.png', 'rule-one.png'],
   ['src/site.css', 'site.css'], ['src/mark.svg', 'mark.svg'],
 ]
 for (const [src, dest] of files) await copyFile(src, 'dist/' + dest)

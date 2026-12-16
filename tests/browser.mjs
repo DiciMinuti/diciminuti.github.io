@@ -44,6 +44,34 @@ async function example(page, index) {
   return frame
 }
 
+async function checkScreens(page, lang) {
+  const fi3ld = page.locator('.intro .screen')
+  const ruleOne = page.locator('.work .screen')
+  const projects = page.locator('#projects')
+  const screenshots = await page.locator('.screen img').evaluateAll(async images => {
+    await Promise.all(images.map(image => {
+      image.loading = 'eager'
+      return image.decode()
+    }))
+    return images.map(image => [image.naturalWidth, image.naturalHeight])
+  })
+  assert.deepEqual(screenshots, [[1200, 630], [1440, 1050]])
+  assert.equal(await fi3ld.getAttribute('href'), 'https://fi3ldalpha.com/')
+  assert.equal(await ruleOne.getAttribute('href'), 'https://rule-one-portfolio.vercel.app/')
+  const feature = await fi3ld.boundingBox()
+  const other = await ruleOne.boundingBox()
+  const demos = await projects.boundingBox()
+  assert.ok(feature.y + feature.height <= demos.y && demos.y + demos.height <= other.y)
+  assert.ok(feature.width > other.width)
+  const film = lang === 'es' ? '7539003520050569216' : '7539004288933490689'
+  assert.equal(await page.locator('.film').getAttribute('href'), 'https://www.linkedin.com/feed/update/urn:li:activity:' + film + '/')
+  for (const link of [fi3ld, ruleOne]) {
+    assert.equal(await link.getAttribute('target'), '_blank')
+    await link.click({ trial: true })
+  }
+  await page.evaluate(() => window.scrollTo(0, 0))
+}
+
 async function book(f, mobile) {
   const a = f.locator('[data-editor=A] textarea')
   const b = f.locator('[data-editor=B] textarea')
@@ -64,9 +92,52 @@ async function book(f, mobile) {
   await f.locator('dialog .history select').last().locator('option').first().waitFor({ state: 'attached' })
   assert.equal(await saved.inputValue(), original)
   await use(button(f, 'Close dialog'), mobile)
+  const dialog = f.getByRole('dialog')
+  const picker = f.locator('button.branch')
+  async function switchTo(branch) {
+    await use(picker, mobile)
+    await use(button(dialog, branch), mobile)
+    await dialog.waitFor({ state: 'hidden' })
+    assert.equal(await picker.textContent(), branch)
+  }
+  await switchTo('draft')
+  assert.match(await a.inputValue(), /^# Draft release notes/)
+  await switchTo('main')
+  assert.match(await a.inputValue(), /^June release/)
+  await use(button(f, 'Four panes'), mobile)
+  assert.equal(await f.locator('[data-editor]').count(), 4)
+  const fourth = f.locator('[data-editor=D] textarea')
+  await use(fourth, mobile)
+  await use(button(f, 'Map'), mobile)
+  await use(button(dialog, 'review.md'), mobile)
+  assert.match(await fourth.inputValue(), /^# Review checklist/)
+  await fourth.fill('A new checklist')
+  await use(picker, mobile)
+  assert.ok(await button(dialog, 'draft').isDisabled())
+  await dialog.getByLabel('New branch name').fill('summer')
+  await use(button(dialog, 'Create branch'), mobile)
+  await dialog.waitFor({ state: 'hidden' })
+  await use(f.getByRole('button', { name: /^Commit/ }), mobile)
+  await use(button(f, 'Commit to summer'), mobile)
+  await f.getByRole('status').filter({ hasText: 'Committed' }).waitFor()
+  await switchTo('main')
+  assert.match(await fourth.inputValue(), /^# Review checklist/)
+  await switchTo('summer')
+  assert.equal(await fourth.inputValue(), 'A new checklist')
+  await use(button(f, 'Two panes'), mobile)
+  assert.equal(await f.locator('[data-editor]').count(), 2)
+  assert.match(await a.inputValue(), /^June release/)
 }
 
-async function split(f, mobile) {
+async function drag(page, x, y, dx, dy) {
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + dx, y + dy, { steps: 8 })
+  await page.mouse.up()
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+}
+
+async function split(f, mobile, page) {
   await use(button(f, 'Grid'), mobile)
   const separators = f.getByRole('separator')
   await separators.nth(2).waitFor()
@@ -74,18 +145,53 @@ async function split(f, mobile) {
   const columns = f.getByRole('separator', { name: 'Resize columns' })
   await columns.press('ArrowRight')
   assert.equal(await columns.getAttribute('aria-valuenow'), '55')
+  if (!mobile) {
+    const rows = f.getByRole('separator', { name: 'Resize right rows' })
+    for (const [grip, dx, dy] of [[columns, 95, 0], [rows, 0, -70]]) {
+      const start = await grip.boundingBox()
+      await drag(page, start.x + start.width / 2, start.y + start.height / 2, dx, dy)
+      const end = await grip.boundingBox()
+      assert.ok(Math.abs(end.x - start.x - dx) <= 3 && Math.abs(end.y - start.y - dy) <= 3, 'Divider snapped back')
+    }
+    await button(f, 'Grid').focus()
+    assert.ok(Number(await columns.getAttribute('aria-valuenow')) > 58)
+  }
   await use(button(f, 'Compare'), mobile)
   assert.equal(await separators.count(), 1)
 }
 
-async function map(f, mobile) {
+async function map(f, mobile, page) {
+  if (!mobile) {
+    const view = await f.locator('#viewport').boundingBox()
+    const first = f.locator('#world button').first()
+    const start = await first.boundingBox()
+    await drag(page, view.x + 24, view.y + 21, 100, 65)
+    const end = await first.boundingBox()
+    assert.ok(Math.abs(end.x - start.x - 100) < 2 && Math.abs(end.y - start.y - 65) < 2)
+    await button(f, 'Fit to view').click()
+    const centered = await first.boundingBox()
+    assert.ok(Math.abs(centered.x - start.x) < 2 && Math.abs(centered.y - start.y) < 2)
+  }
   await use(button(f, 'Collapse all'), mobile)
   await f.getByRole('combobox').fill('maple')
   await use(f.getByRole('option'), mobile)
   assert.equal(await f.locator('#name').textContent(), 'Red maple')
 }
 
-async function gestures(f, mobile) {
+async function gestures(f, mobile, page) {
+  if (!mobile) {
+    const tracks = f.locator('#tracks button')
+    const original = await tracks.allTextContents()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowRight')
+    assert.ok(await tracks.nth(1).evaluate(el => el === el.ownerDocument.activeElement))
+    assert.equal(await f.locator('#tracks [aria-pressed=true]').count(), 0)
+    await page.keyboard.press('Space')
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await f.locator('#tracks [aria-pressed=true]').count(), 1)
+    await page.keyboard.press('Escape')
+    assert.deepEqual(await tracks.allTextContents(), original)
+  }
   await use(f.getByRole('button', { name: /^Orbit,/ }), mobile)
   await f.getByRole('button', { name: /^Orbit,/, pressed: true }).waitFor()
   await use(f.getByRole('button', { name: /^Static,/ }), mobile)
@@ -131,11 +237,13 @@ async function exercise(mobile) {
   page.setDefaultTimeout(5500)
   await page.goto(server.url + '/')
   await page.evaluate(() => document.fonts.ready)
+  await checkScreens(page, 'en')
   await inspect(page, width + '-index')
   if (mobile) {
     await page.getByRole('link', { name: 'Español' }).tap()
     await page.waitForURL('**/es/')
     assert.equal(await page.locator('html').getAttribute('lang'), 'es')
+    await checkScreens(page, 'es')
     await inspect(page, width + '-es')
   }
   await use(page.locator('[data-project="file-views"]'), mobile)
@@ -149,7 +257,7 @@ async function exercise(mobile) {
     if (i === 0) await inspect(page, width + '-guide')
     if (mobile) await guide.getByRole('button').tap()
     else await page.keyboard.press('Escape')
-    await run(f, mobile)
+    await run(f, mobile, page)
     console.log(width, projects[i].id, 'interaction passed')
   }
   await use(page.locator('#next'), mobile)

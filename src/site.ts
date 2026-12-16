@@ -99,6 +99,17 @@ guide.addEventListener('click', event => {
   const r = guide.getBoundingClientRect()
   if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) guide.close()
 })
+// The gallery title or toolbar keeps focus after navigation. Let a first
+// horizontal arrow enter the mixtape without picking a track up with Space.
+window.addEventListener('keydown', event => {
+  if (list[active]?.id !== 'gestures' || guide.open || event.defaultPrevented || event.isComposing ||
+      event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+  const tracks = demoFrames.get('gestures')?.contentDocument?.querySelectorAll<HTMLButtonElement>('#tracks button')
+  if (!tracks?.length) return
+  event.preventDefault()
+  tracks[event.key === 'ArrowRight' ? 0 : tracks.length - 1].focus()
+})
 window.addEventListener('popstate', render)
 window.addEventListener('hashchange', render)
 render()

@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { packages, alias } from './paths.mjs'
 
-async function readDemo(name, entry, endpoint) {
+async function readDemo(name, entry, ...endpoints) {
   const bundle = resolve('.cache', name + '.mjs')
   await build({
     entryPoints: [resolve(packages[name], 'demo', entry)],
@@ -21,21 +21,26 @@ async function readDemo(name, entry, endpoint) {
   const { start } = await import(pathToFileURL(bundle))
   const server = await start()
   try {
-    const response = await fetch(server.url + endpoint)
-    if (!response.ok) throw new Error('Failed to generate ' + name)
-    return await response.json()
+    const data = []
+    for (const endpoint of endpoints) {
+      const response = await fetch(server.url + endpoint)
+      if (!response.ok) throw new Error('Failed to generate ' + name)
+      data.push(await response.json())
+    }
+    return data
   } finally {
     await server.close()
   }
 }
 
 export async function snapshots() {
-  const [book, palette] = await Promise.all([
-    readDemo('file-views', 'server.ts', '/api/project'),
+  const [[main, draft], [palette]] = await Promise.all([
+    readDemo('file-views', 'server.ts', '/api/project', '/api/project?branch=draft'),
     readDemo('git', 'server.mjs', '/api/history'),
   ])
-  if (book.files.length !== 6 || book.history.length !== 1 || palette.revisions.length !== 5) {
+  if (main.files.length !== 6 || main.history.length !== 1 || palette.revisions.length !== 5 ||
+      draft.history.length !== 2 || draft.history[1].oid !== main.base || draft.branch !== 'draft') {
     throw new Error('Check the sample data before updating the demos.')
   }
-  return { book, palette }
+  return { book: { main, draft }, palette }
 }

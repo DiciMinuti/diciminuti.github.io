@@ -7,15 +7,19 @@ const info = '<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"
 const close = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M5 15 15 5"/></svg>'
 const external = (url, title) => '<a class="out" href="' + url + '" target="_blank" rel="noopener noreferrer">' + title + arrow + '</a>'
 const video = 'https://www.linkedin.com/feed/update/urn:li:activity:'
+const ruleOne = 'https://rule-one-portfolio.vercel.app/'
+const play = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M8.2 6.3 14 10l-5.8 3.7z" fill="currentColor" stroke="none"/></svg>'
 const en = {
-  description: 'Try five open source tools I built while developing FI3LD. Edit one file in two places, rearrange a workspace and explore Git history through color.',
+  description: 'Explore FI3LD, the five open source tools I built along the way and Rule One Portfolio. Try the interactive demos in your browser.',
   headline: 'I build tools for working with <em>files.</em>',
-  intro: 'I’m the founder and developer of <a href="' + fi3ld + '">FI3LD</a>. These are five open source projects I built along the way.',
-  loading: 'Loading demo…', section: 'Interactive demos', action: 'Choose a project to try it',
-  apps: 'Applications', job: 'Software developer', links: 'Profiles', languages: 'Language',
-  fi3ld: 'A workspace for writing, coding and organizing files.',
+  intro: 'I’m the founder and developer of <strong>FI3LD</strong>, a workspace for writing, coding and organizing files.',
+  loading: 'Loading demo…', section: 'Interactive demos', action: 'Five open source projects · Choose one to try it',
+  job: 'Software developer', links: 'Profiles', languages: 'Language',
+  open: 'Open FI3LD', watch: 'Watch demo · 2 min',
+  workspace: 'A trip itinerary and train ticket beside the project map in FI3LD.',
+  research: 'The company analysis screen in Rule One Portfolio.',
   ruleOne: 'A local-first research app for comparing companies and saving valuation notes.',
-  watch: 'Watch the demo', film: '7539004288933490689',
+  film: '7539004288933490689',
   source: 'Source', read: 'Read the code', portfolio: 'Site source', back: 'All projects',
   previous: 'Previous project', next: 'Next project', guide: 'Guide', help: 'How to use this demo',
   close: 'Close guide', try: 'Try it', design: 'How it works', view: 'View on GitHub',
@@ -23,14 +27,16 @@ const en = {
   jump: 'Skip to projects', tryDemo: 'Try the demo', notice: 'Licenses',
 }
 const es = {
-  description: 'Prueba cinco herramientas de código abierto que he creado al desarrollar FI3LD. Edita un archivo en dos paneles y explora el historial de Git a través del color.',
+  description: 'Conoce FI3LD, las cinco herramientas de código abierto que creé al desarrollarlo y Rule One Portfolio. Prueba las demos en tu navegador.',
   headline: 'Creo herramientas para trabajar con <em>archivos.</em>',
-  intro: 'Soy el fundador y desarrollador de <a href="' + fi3ld + '">FI3LD</a>. Aquí puedes probar cinco herramientas de código abierto que he creado durante su desarrollo.',
-  loading: 'Cargando la demo…', section: 'Demos interactivas', action: 'Elige un proyecto para probarlo',
-  apps: 'Aplicaciones', job: 'Desarrollador de software', links: 'Perfiles', languages: 'Idioma',
-  fi3ld: 'Un espacio de trabajo para escribir, programar y organizar archivos.',
+  intro: 'Soy el fundador y desarrollador de <strong>FI3LD</strong>, un espacio de trabajo para escribir, programar y organizar archivos.',
+  loading: 'Cargando la demo…', section: 'Demos interactivas', action: 'Cinco proyectos de código abierto · Elige uno para probarlo',
+  job: 'Desarrollador de software', links: 'Perfiles', languages: 'Idioma',
+  open: 'Abrir FI3LD', watch: 'Ver demo · 2 min',
+  workspace: 'Un itinerario y un billete de tren junto al mapa del proyecto en FI3LD.',
+  research: 'La pantalla de análisis de empresas en Rule One Portfolio.',
   ruleOne: 'Una aplicación para comparar empresas y guardar notas de valoración en tu dispositivo.',
-  watch: 'Ver la demo', film: '7539003520050569216',
+  film: '7539003520050569216',
   source: 'Código', read: 'Ver el código', portfolio: 'Código de la web', back: 'Proyectos',
   previous: 'Proyecto anterior', next: 'Proyecto siguiente', guide: 'Guía', help: 'Cómo usar esta demo',
   close: 'Cerrar la guía', try: 'Pruébalo', design: 'Cómo funciona', view: 'Ver en GitHub',
@@ -73,7 +79,7 @@ export function page(lang, version) {
   <meta property="og:description" content="${t.description}">
   <meta property="og:url" content="https://diciminuti.github.io${root}">
   <meta property="og:image" content="https://diciminuti.github.io${root}preview.png">
-  <meta property="og:image:alt" content="${author} · ${t.section} · ${projects.map(p => p.name).join(', ')}">
+  <meta property="og:image:alt" content="${author} · FI3LD · ${t.section} · ${projects.map(p => p.name).join(', ')}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -99,15 +105,32 @@ export function page(lang, version) {
       </nav>
     </header>
     <main>
-      <div class="intro"><h1>${t.headline}</h1><p>${t.intro}</p></div>
+      <div class="intro">
+        <div>
+          <h1>${t.headline}</h1>
+          <p>${t.intro}</p>
+          <div class="actions">
+            ${external(fi3ld, t.open)}
+            <a class="film" href="${video+t.film}/" target="_blank" rel="noopener noreferrer">${play}${t.watch}</a>
+          </div>
+        </div>
+        <a class="screen" href="${fi3ld}" target="_blank" rel="noopener noreferrer" aria-label="${t.open}">
+          <img alt="${t.workspace}" width="1200" height="630" src="/fi3ld.png" fetchpriority="high">
+        </a>
+      </div>
       <section id="projects" aria-labelledby="gallery-title">
         <div class="section-head"><h2 id="gallery-title">${t.section}</h2><span>${t.action}</span></div>
         <ul class="shelf">${cards}</ul>
       </section>
       <section class="work" aria-labelledby="work-title">
-        <h2 id="work-title">${t.apps}</h2>
-        <div><h3>${external(fi3ld, 'FI3LD')}</h3><p>${t.fi3ld}</p>${external(video+t.film+'/', t.watch)}</div>
-        <div><h3>${external('https://rule-one-portfolio.vercel.app/', 'Rule One Portfolio')}</h3><p>${t.ruleOne}</p>${external(github+'/Rule-1-Investing-Calculator', t.read)}</div>
+        <a class="screen" href="${ruleOne}" target="_blank" rel="noopener noreferrer" aria-label="Rule One Portfolio">
+          <img alt="${t.research}" width="1440" height="1050" src="/rule-one.png" loading="lazy">
+        </a>
+        <div>
+          <h2 id="work-title">${external(ruleOne, 'Rule One Portfolio')}</h2>
+          <p>${t.ruleOne}</p>
+          ${external(github+'/Rule-1-Investing-Calculator', t.read)}
+        </div>
       </section>
     </main>
     <footer><span>© ${author}</span>${external(github+'/diciminuti.github.io',t.portfolio)}<a href="/licenses.txt">${t.notice}</a></footer>

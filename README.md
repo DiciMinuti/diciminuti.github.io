@@ -2,17 +2,19 @@
 
 [Open the portfolio](https://diciminuti.github.io/) · [Ver en español](https://diciminuti.github.io/es/)
 
-Five small tools I built while developing FI3LD. Each cover opens a working example. Use the guide for a short exercise or go straight to the source.
+I built [FI3LD](https://fi3ldalpha.com/) to write, code and organize files in one place. Try the five open source tools that grew out of it. Each illustrated cover opens a working demo with a short guide and a link to the source.
 
-[![Five interactive demos illustrated by two documents, a lighthouse, a ginkgo leaf, a record and a mountain landscape](src/preview.png)](https://diciminuti.github.io/)
+[![FI3LD in split view above the five interactive demos](src/preview.png)](https://diciminuti.github.io/)
 
 | Demo | Try it | Source |
 | --- | --- | --- |
-| [File Views](https://diciminuti.github.io/#file-views) | Edit the beginning of a document while keeping the checklist in view. | [TypeScript](https://github.com/fi3ld-org/file-views) |
+| [File Views](https://diciminuti.github.io/#file-views) | Create a branch, open four panes and pick a file from the map. | [TypeScript](https://github.com/fi3ld-org/file-views) |
 | [Split](https://diciminuti.github.io/#split) | Choose Grid. Scroll one manuscript and close the illustration above it. | [React](https://github.com/fi3ld-org/split) |
-| [Map](https://diciminuti.github.io/#map) | Collapse the tree and search for “maple” to reopen its branch. | [TypeScript and SVG](https://github.com/fi3ld-org/map) |
-| [Gestures](https://diciminuti.github.io/#gestures) | Drag an album cover, tap two covers or use the keyboard to reorder tracks. | [Pointer Events](https://github.com/fi3ld-org/gestures) |
+| [Map](https://diciminuti.github.io/#map) | Drag the background to pan, then search for “maple” to reveal its branch. | [TypeScript and SVG](https://github.com/fi3ld-org/map) |
+| [Gestures](https://diciminuti.github.io/#gestures) | Browse with the arrows. Press Space to pick up a track, move it and press Space again. | [Pointer Events](https://github.com/fi3ld-org/gestures) |
 | [Git file history](https://diciminuti.github.io/#git) | Create a branch, change the sky and compare it with the original. | [Node.js and Git](https://github.com/fi3ld-org/git) |
+
+I also built [Rule One Portfolio](https://rule-one-portfolio.vercel.app/), a local-first research app for comparing companies and keeping valuation notes. [Read the code](https://github.com/DiciMinuti/Rule-1-Investing-Calculator).
 
 ## Run locally
 
@@ -34,7 +36,7 @@ The build generates [two static pages](src/page.mjs) with [English and Spanish g
 
 The Git and File Views examples usually run a local Node.js server. At build time, [a script](scripts/seeds.mjs) starts both public examples on loopback, reads the sample history from temporary Git repositories and shuts them down. The Pages bundle uses [a small adapter](src/history) to keep subsequent edits and branches in memory. Reloading the page clears them. No visitor edits go to a server.
 
-The adapter only handles the fixed UTF-8 sample files. [Tests](tests/history.test.mjs) compare the generated object IDs with native Git for nested files and two branches. For a real repository, use the [Git library](https://github.com/fi3ld-org/git).
+The editor shares its [request validation and branch rules](https://github.com/fi3ld-org/file-views/blob/main/demo/repository.ts) with the local demo. The [browser adapter](src/history/book.ts) retains up to 50 visible revisions per branch. It only handles the fixed UTF-8 sample files. [Tests](tests/history.test.mjs) compare the generated object IDs with native Git for nested files and two branches. For a real repository, use the [Git library](https://github.com/fi3ld-org/git).
 
 ## Verify and publish
 
@@ -46,7 +48,7 @@ pnpm exec playwright install chromium
 pnpm test:browser
 ```
 
-The [browser tests](tests/browser.mjs) exercise all five examples at desktop and phone sizes, including touch, keyboard resizing, accessibility checks, revision history and navigation. To repeat the interactions on WebKit, install it with `pnpm exec playwright install webkit` and run `node tests/browser.mjs --webkit`.
+The [browser tests](tests/browser.mjs) exercise all five examples at desktop and phone sizes, including both application links, touch, pointer and keyboard resizing, map panning, branch changes, keyboard browsing, navigation and automated accessibility checks. To repeat the interactions on WebKit, install it with `pnpm exec playwright install webkit` and run `node tests/browser.mjs --webkit`.
 
 Run `pnpm screenshot` after building to regenerate both social previews from the page. Rebuild to include them in the site.
 
