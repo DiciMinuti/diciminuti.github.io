@@ -1,0 +1,102 @@
+export const author = 'Diego Mínguez de León'
+export const github = 'https://github.com/DiciMinuti'
+export const linkedin = 'https://www.linkedin.com/in/diego-minguez/'
+export const fi3ld = 'https://fi3ldalpha.com/'
+export const source = 'https://github.com/fi3ld-org/'
+export const projects = [
+  {
+    id: 'file-views', name: 'File Views', tech: 'TypeScript', file: 'src/index.ts',
+    en: {
+      brief: 'Edit one file in two places.',
+      tip: 'Scroll both panes to the top, then edit the title in either one.',
+      steps: ['Scroll to the first line in both panes. Change the title in one pane and watch the other update.',
+        'Select a word in one pane. Use the other to insert a line above it. The same word stays selected.',
+        'Choose Commit. The two editors produce one changed file. Open History to read an earlier version.'],
+      design: 'I keep the text under a file ID and give each editor a separate view ID. When text changes, the model adjusts every selection that refers to that file. Scrolling only affects the view you move.',
+    },
+    es: {
+      brief: 'Edita un archivo en dos paneles.',
+      tip: 'Sube al principio en ambos paneles y cambia el título en uno.',
+      steps: ['Ve al principio del archivo en los dos paneles. Cambia el título en uno y fíjate en el otro.',
+        'Selecciona una palabra en un panel. Desde el otro, añade una línea antes de esa palabra. La selección se mantiene.',
+        'Pulsa Commit. Aunque tienes dos editores abiertos, solo hay un archivo modificado. En History puedes consultar una versión anterior.'],
+      design: 'El texto pertenece al archivo y cada editor tiene su propio identificador. Cuando cambia el texto, el modelo ajusta las selecciones de todas las vistas de ese archivo. Si te desplazas por el documento, solo se mueve el panel que estás usando.',
+    },
+  },
+  {
+    id: 'split', name: 'Split', tech: 'React · TypeScript', file: 'src/Split.tsx',
+    en: {
+      brief: 'Arrange up to four panes.',
+      tip: 'Drag a divider to resize a pane. Release at the edge to close it.',
+      steps: ['Drag a divider. Press Escape before letting go to cancel. You can also focus a divider and use the arrow keys.',
+        'Choose Grid. Scroll down in the bottom-right manuscript, then close the illustration above it.',
+        'The manuscript expands to fill the column. Its place in the story stays independent of the other copy.'],
+      design: 'Two panes can show the same file. I use the position of each pane as its React key. When you close a neighbor, CSS expands the remaining pane and React can keep its existing editor mounted.',
+    },
+    es: {
+      brief: 'Organiza hasta cuatro paneles.',
+      tip: 'Arrastra un separador hasta el borde para cerrar un panel.',
+      steps: ['Arrastra un separador. Pulsa Esc antes de soltarlo para cancelar. También puedes seleccionarlo con el tabulador y usar las flechas.',
+        'Elige Grid. Baja un poco en el manuscrito de abajo a la derecha y cierra la ilustración que tiene encima.',
+        'El manuscrito ocupa toda la columna. Cada copia conserva su propia posición de lectura.'],
+      design: 'Dos paneles pueden mostrar el mismo archivo. Uso la posición de cada panel como clave en React. Al cerrar el contiguo, CSS amplía el panel que queda y React puede mantener el mismo editor en pantalla.',
+    },
+  },
+  {
+    id: 'map', name: 'Map', tech: 'TypeScript · SVG', file: 'src/layout.ts',
+    en: {
+      brief: 'Explore a botanical tree.',
+      tip: 'Collapse the tree, then search for a species to reveal its branch.',
+      steps: ['Select a leaf to inspect its botanical illustration.',
+        'Choose Collapse all. Search for “maple” and select the result. The atlas opens the path to it.',
+        'Switch between horizontal and vertical layouts. You can also zoom and pan.'],
+      design: 'I wanted a tree I could search even when most of it was folded away. The layout function places nodes using their measured sizes. The renderer draws the branches and handles navigation. The same layout also works with React Flow.',
+    },
+    es: {
+      brief: 'Recorre un atlas botánico.',
+      tip: 'Pliega las ramas y busca una especie para ver cómo se abre su ruta.',
+      steps: ['Elige una hoja para ver la ilustración botánica.',
+        'Pulsa Collapse all. Busca «maple» y elige el resultado. El atlas despliega la rama que contiene el arce.',
+        'Prueba las vistas horizontal y vertical. También puedes desplazarte y cambiar el zoom.'],
+      design: 'Quería poder buscar en un árbol aunque casi todas las ramas estuvieran plegadas. La función de cálculo coloca cada elemento según su tamaño. La interfaz dibuja las ramas y se encarga de la navegación. El mismo cálculo sirve para React Flow.',
+    },
+  },
+  {
+    id: 'gestures', name: 'Gestures', tech: 'TypeScript · Pointer Events', file: 'src/index.ts',
+    en: {
+      brief: 'Reorder a mixtape.',
+      tip: 'Drag a record, or tap one cover and then another to move it.',
+      steps: ['Drag a sleeve over another track. The covers shift to show the proposed order.',
+        'Press Escape before releasing. The move disappears. Try again and release to keep it.',
+        'You can also tap two covers, or use Space, the arrow keys and Space again.'],
+      design: 'A press might be a click or the start of a drag. I wait for a small amount of movement, then capture the pointer on a stable element. The list changes only on release, so cancelling a drag leaves the original order intact.',
+    },
+    es: {
+      brief: 'Cambia el orden de los discos.',
+      tip: 'Arrastra un disco o toca dos carátulas para cambiarlo de sitio.',
+      steps: ['Arrastra una carátula sobre otra. Los discos se apartan para mostrar dónde quedará.',
+        'Pulsa Esc antes de soltarla para cancelar. Repite el gesto y suelta para confirmar.',
+        'También puedes tocar dos carátulas o usar la barra espaciadora, las flechas y de nuevo la barra espaciadora.'],
+      design: 'Al pulsar, aún no sé si quieres hacer clic o arrastrar. Espero a que el puntero se desplace unos píxeles y lo capturo en un elemento estable. El orden de la lista solo cambia al soltar. Si cancelas, todo vuelve a su sitio.',
+    },
+  },
+  {
+    id: 'git', name: 'Git file history', tech: 'Node.js · Git', file: 'src/index.ts',
+    en: {
+      brief: 'Try a palette on a new branch.',
+      tip: 'Choose a past color palette and create a branch from it.',
+      steps: ['Choose “Try warm sandstone” in the commit history. The print shows the colors saved at that point.',
+        'Click New branch, name it morning and change the color of the sky. Write a short message and commit.',
+        'Open palette.css and palette.json to see both saved files. Switch back to main to compare.'],
+      design: 'The Node.js library writes several files in one Git commit without checking out a working copy. It updates the branch only if its tip is still the revision the editor started from. That protects a newer save from being overwritten.',
+    },
+    es: {
+      brief: 'Prueba colores en otra rama.',
+      tip: 'Elige una paleta del historial y crea una rama a partir de ella.',
+      steps: ['Elige «Try warm sandstone» en el historial. El paisaje recupera los colores de esa versión.',
+        'Pulsa New branch, llama morning a la rama y cambia el color del cielo. Escribe un mensaje y pulsa Commit changes.',
+        'Abre palette.css y palette.json para ver los dos archivos guardados. Vuelve a main para comparar.'],
+      design: 'La librería de Node.js guarda varios archivos en un solo commit de Git sin crear una copia de trabajo. Solo actualiza la rama si su último commit sigue siendo el que tenía el editor al empezar. Así se evita sobrescribir un cambio posterior.',
+    },
+  },
+]
