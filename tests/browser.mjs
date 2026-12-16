@@ -27,7 +27,16 @@ async function example(page, index) {
   const project = projects[index]
   await page.waitForURL('**/#' + project.id)
   const frame = page.frameLocator('iframe:not([hidden])')
-  await frame.locator('main').waitFor()
+  await page.locator('#loading').waitFor({ state: 'hidden' })
+  const ready = {
+    'file-views': '[data-editor=B] textarea', split: '[data-split-pane]',
+    map: '#world button', gestures: 'main .title', git: '#log button',
+  }
+  await frame.locator(ready[project.id]).first().waitFor()
+  await frame.locator('html').evaluate(async el => {
+    await el.ownerDocument.fonts.ready
+    if (!el.ownerDocument.querySelector('link[rel="stylesheet"]')?.sheet) throw Error('Styles did not load')
+  })
   assert.equal(await page.locator('#current').textContent(), project.name)
   assert.equal(await page.locator('#source').getAttribute('href'), 'https://github.com/fi3ld-org/' + project.id)
   const width = await frame.locator('html').evaluate(el => [el.scrollWidth, el.clientWidth])
@@ -163,7 +172,39 @@ async function exercise(mobile) {
   await context.close()
 }
 
+// Hold two real stylesheets until the user has left the first frame.
+// Its late load event must not hide the second frame's progress message.
+async function slowConnection() {
+  const page = await browser.newPage()
+  page.setDefaultTimeout(7500)
+  const map = Promise.withResolvers()
+  const records = Promise.withResolvers()
+  await page.route('**/try/map/app.css', async route => { await map.promise; await route.continue() })
+  await page.route('**/try/gestures/app.css', async route => { await records.promise; await route.continue() })
+  try {
+    await page.goto(server.url + '/es/')
+    const loading = page.getByRole('status').filter({ hasText: 'Cargando la demo' })
+    await page.locator('[data-project=map]').click()
+    await loading.waitFor()
+    await page.locator('#next').click()
+    await page.locator('iframe[title="Gestures"][aria-busy]').waitFor({ state: 'attached' })
+    map.resolve()
+    await page.locator('iframe[title="Map"]:not([aria-busy])').waitFor({ state: 'attached' })
+    assert.ok(await loading.isVisible())
+    records.resolve()
+    await example(page, 3)
+    await page.locator('#prev').click()
+    await example(page, 2)
+    console.log('Concurrent frame loading passed')
+  } finally {
+    map.resolve()
+    records.resolve()
+    await page.close()
+  }
+}
+
 try {
+  await slowConnection()
   await exercise(false)
   await exercise(true)
   assert.deepEqual(errors, [])

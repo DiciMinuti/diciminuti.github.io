@@ -11,7 +11,7 @@ const en = {
   description: 'Try five open source tools I built while developing FI3LD. Edit one file in two places, rearrange a workspace and explore Git history through color.',
   headline: 'I build tools for working with <em>files.</em>',
   intro: 'I’m the founder and developer of <a href="' + fi3ld + '">FI3LD</a>. These are five open source projects I built along the way.',
-  section: 'Interactive demos', action: 'Choose a project to try it',
+  loading: 'Loading demo…', section: 'Interactive demos', action: 'Choose a project to try it',
   apps: 'Applications', job: 'Software developer', links: 'Profiles', languages: 'Language',
   fi3ld: 'A workspace for writing, coding and organizing files.',
   ruleOne: 'A local-first research app for comparing companies and saving valuation notes.',
@@ -26,7 +26,7 @@ const es = {
   description: 'Prueba cinco herramientas de código abierto que he creado al desarrollar FI3LD. Edita un archivo en dos paneles y explora el historial de Git a través del color.',
   headline: 'Creo herramientas para trabajar con <em>archivos.</em>',
   intro: 'Soy el fundador y desarrollador de <a href="' + fi3ld + '">FI3LD</a>. Aquí puedes probar cinco herramientas de código abierto que he creado durante su desarrollo.',
-  section: 'Demos interactivas', action: 'Elige un proyecto para probarlo',
+  loading: 'Cargando la demo…', section: 'Demos interactivas', action: 'Elige un proyecto para probarlo',
   apps: 'Aplicaciones', job: 'Desarrollador de software', links: 'Perfiles', languages: 'Idioma',
   fi3ld: 'Un espacio de trabajo para escribir, programar y organizar archivos.',
   ruleOne: 'Una aplicación para comparar empresas y guardar notas de valoración en tu dispositivo.',
@@ -38,7 +38,7 @@ const es = {
   jump: 'Saltar a los proyectos', tryDemo: 'Probar la demo', notice: 'Licencias',
 }
 
-export function page(lang) {
+export function page(lang, version) {
   const t = lang === 'es' ? es : en
   const root = lang === 'es' ? '/es/' : '/'
   const title = author + ' · ' + t.job
@@ -81,8 +81,8 @@ export function page(lang) {
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
   <link rel="preload" href="/dm.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site.css">
-  <script type="module" src="/site.js"></script>
+  <link rel="stylesheet" href="/site.css?v=${version}">
+  <script type="module" src="/site.js?v=${version}"></script>
 </head>
 <body>
   <div id="home" class="container">
@@ -124,7 +124,7 @@ export function page(lang) {
       <button id="info" aria-label="${t.guide} · ${t.help}" aria-haspopup="dialog">${info}<span>${t.guide}</span></button>
       <a id="source" href="${source}" target="_blank" rel="noopener noreferrer" aria-label="${t.source} · ${t.view}"><span>${t.source}</span>${arrow}</a>
     </nav>
-    <div id="stage"></div>
+    <div id="stage"><p id="loading" role="status" hidden>${t.loading}</p></div>
     <dialog aria-label="${t.help}">
       <form method="dialog"><button aria-label="${t.close}">${close}</button></form>
       ${guides}

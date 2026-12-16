@@ -5,6 +5,7 @@ const home = get('home')
 const viewer = get('viewer')
 const guide = document.querySelector('dialog')!
 const stage = get('stage')
+const loading = get('loading')
 const title = document.title
 const demoFrames = new Map<string, HTMLIFrameElement>()
 let active = -1
@@ -43,11 +44,18 @@ function render() {
     frame = document.createElement('iframe')
     frame.title = name
     frame.lang = 'en'
+    frame.setAttribute('aria-busy', 'true')
+    frame.addEventListener('load', function () {
+      this.removeAttribute('aria-busy')
+      // A slow frame may finish loading after the visitor has moved on.
+      if (list[active]?.id === id) loading.hidden = true
+    }, { once: true })
     frame.src = '/try/' + id + '/'
     stage.append(frame)
     demoFrames.set(id, frame)
   }
   frame.hidden = false
+  loading.hidden = !frame.hasAttribute('aria-busy')
   if (!from) get('current').focus({ preventScroll: true })
 }
 

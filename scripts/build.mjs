@@ -1,4 +1,5 @@
 import { build } from 'esbuild'
+import { createHash } from 'node:crypto'
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { packages } from './paths.mjs'
@@ -30,9 +31,14 @@ for (const name of [...fonts, 'react', 'react-dom']) {
   licenses.push(name + '\n' + await readFile('node_modules/' + name + '/LICENSE', 'utf8'))
 }
 await writeFile('dist/licenses.txt', licenses.join('\n\n'))
-await writeFile('dist/index.html', page('en'))
-await writeFile('dist/es/index.html', page('es'))
 await build({ entryPoints: ['src/site.ts'], outfile: 'dist/site.js', format: 'esm', minify: true, target: 'es2022' })
+// Make the HTML request its matching viewer assets after a Pages update.
+const version = createHash('sha256')
+  .update(await readFile('dist/site.js'))
+  .update(await readFile('dist/site.css'))
+  .digest('hex').slice(0, 12)
+await writeFile('dist/index.html', page('en', version))
+await writeFile('dist/es/index.html', page('es', version))
 await covers()
 await examples()
 for (const [image, target] of [['preview', ''], ['preview-es', 'es/']]) {
