@@ -36,6 +36,8 @@ The build generates [two static pages](src/page.mjs) with [English and Spanish g
 
 The Git and File Views examples usually run a local Node.js server. At build time, [a script](scripts/seeds.mjs) starts both public examples on loopback, reads the sample history from temporary Git repositories and shuts them down. The Pages bundle uses [a small adapter](src/history) to keep subsequent edits and branches in memory. Reloading the page clears them. No visitor edits go to a server.
 
+In File Views, open a second file in one pane to reveal its navigation arrows. The [standalone editor](https://diciminuti.github.io/try/file-views/) also connects to browser history. The URL contains sample file paths and the focused pane. The embedded editor leaves Back and Forward to the gallery.
+
 The editor shares its [request validation and branch rules](https://github.com/fi3ld-org/file-views/blob/main/demo/repository.ts) with the local demo. The [browser adapter](src/history/book.ts) retains up to 50 visible revisions per branch. It only handles the fixed UTF-8 sample files. [Tests](tests/history.test.mjs) compare the generated object IDs with native Git for nested files and two branches. For a real repository, use the [Git library](https://github.com/fi3ld-org/git).
 
 ## Verify and publish

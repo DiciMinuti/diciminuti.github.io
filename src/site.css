@@ -166,6 +166,7 @@ dialog ol { padding-left: 1.2em; margin: 0 }
 dialog li { margin: 0 0 8px; padding-left: 5px }
 dialog .tech { color: var(--accent); font-weight: 600; font-size: 14px }
 dialog .temporary { margin-top: 16px; font-size: 14px; color: var(--secondary) }
+dialog a:not(:last-child) { margin-right: 20px }
 dialog a { margin-top: 24px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px }
 @media (max-width: 1120px) {
   .container { width: 92% }

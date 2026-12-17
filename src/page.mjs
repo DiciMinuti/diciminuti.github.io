@@ -61,6 +61,7 @@ export function page(lang, version) {
       <h3>${t.try}</h3><ol>${p.steps.map(s => '<li>' + s + '</li>').join('')}</ol>
       <h3>${t.design}</h3><p>${p.design}</p>
       ${['git', 'file-views'].includes(id) ? '<p class="temporary">' + t.temporary + '</p>' : ''}
+      ${id === 'file-views' ? external('/try/file-views/', lang === 'es' ? 'Abrir en otra pestaña' : 'Open in a new tab') : ''}
       ${external(source + id + '/blob/main/' + file, t.read)}
     </section>`).join('')
   const data = projects.map(p => ({ id: p.id, name: p.name, tip: p[lang].tip }))

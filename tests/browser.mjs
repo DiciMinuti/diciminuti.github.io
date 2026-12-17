@@ -72,7 +72,7 @@ async function checkScreens(page, lang) {
   await page.evaluate(() => window.scrollTo(0, 0))
 }
 
-async function book(f, mobile) {
+async function book(f, mobile, page) {
   const a = f.locator('[data-editor=A] textarea')
   const b = f.locator('[data-editor=B] textarea')
   const before = await b.evaluate(el => el.scrollTop)
@@ -111,6 +111,12 @@ async function book(f, mobile) {
   await use(button(f, 'Map'), mobile)
   await use(button(dialog, 'review.md'), mobile)
   assert.match(await fourth.inputValue(), /^# Review checklist/)
+  const length = await page.evaluate(() => history.length)
+  await use(button(f, 'Back in pane D'), mobile)
+  assert.match(await fourth.inputValue(), /^export function/)
+  await use(button(f, 'Forward in pane D'), mobile)
+  assert.match(await fourth.inputValue(), /^# Review checklist/)
+  assert.equal(await page.evaluate(() => history.length), length)
   await fourth.fill('A new checklist')
   await use(picker, mobile)
   assert.ok(await button(dialog, 'draft').isDisabled())
@@ -254,7 +260,11 @@ async function exercise(mobile) {
     await use(page.locator('#info'), mobile)
     const guide = page.getByRole('dialog')
     await guide.getByText(projects[i].name, { exact: true }).waitFor()
-    if (i === 0) await inspect(page, width + '-guide')
+    if (i === 0) {
+      const standalone = guide.locator('a[href="/try/file-views/"]')
+      assert.equal(await standalone.getAttribute('target'), '_blank')
+      await inspect(page, width + '-guide')
+    }
     if (mobile) await guide.getByRole('button').tap()
     else await page.keyboard.press('Escape')
     await run(f, mobile, page)
