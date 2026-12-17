@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00.320 --> 00:05.351
+En FI3LD puedes escribir, programar
+y organizar tus archivos en un solo sitio.
+
+00:06.000 --> 00:08.225
+Vamos a preparar un viaje a Japón.
+
+00:08.580 --> 00:12.685
+En mis notas tengo el itinerario
+y el horario del tren en PDF.
+
+00:13.090 --> 00:17.616
+Arrastro la tarjeta del PDF
+hasta el borde de la pantalla y la suelto.
+
+00:18.750 --> 00:20.874
+El tren sale a las nueve y cuarto.
+
+00:20.900 --> 00:22.264
+Lo apunto aquí.
+
+00:23.983 --> 00:28.735
+Puedes trabajar con hasta cuatro archivos
+a la vez, cada uno en su propio panel.
+
+00:28.800 --> 00:33.094
+En el mapa, todos los archivos
+parten de Home, la pantalla de inicio.
+
+00:33.140 --> 00:37.650
+Dentro de «Viaje a Japón»,
+abro «Imágenes» y ahí está el monte Fuji.
+
+00:38.490 --> 00:40.154
+Esta es la web del viaje.
+
+00:40.180 --> 00:43.479
+Voy a cambiar el título en el código HTML.
+
+00:44.670 --> 00:48.881
+Abro la vista previa y ya se ve
+el nuevo título, «Japón en tren».
+
+00:50.470 --> 00:53.924
+FI3LD usa Git
+para guardar versiones de tus archivos.
+
+00:54.310 --> 00:57.638
+Con un commit guardo
+el itinerario tal y como está.
+
+00:57.900 --> 00:59.964
+¿Y si pasamos por Nara?
+
+00:59.990 --> 01:03.970
+Creo otra rama para probar esa ruta
+sin cambiar el plan original.
+
+01:05.200 --> 01:07.455
+¿A qué hora salía el tren a Kioto?
+
+01:08.130 --> 01:11.212
+Se lo pregunto al agente
+de inteligencia artificial.
+
+01:11.238 --> 01:14.335
+La conversación se guarda
+con el itinerario.
+
+01:14.460 --> 01:19.210
+El cifrado de extremo a extremo protegerá
+el contenido de tus archivos privados,
+
+01:19.245 --> 01:22.730
+incluidos los adjuntos
+y las versiones anteriores.
+
+01:24.010 --> 01:27.874
+En el móvil, los menús se abren
+abajo, al alcance del pulgar.
+
+01:27.920 --> 01:30.262
+Desde aquí puedo centrar el título.
+
+01:31.260 --> 01:35.976
+En Home puedes poner la imagen que quieras
+o elegir un fondo interactivo.
+
+01:36.780 --> 01:40.423
+Fíjate en cómo el gato
+sigue a la polilla con la mirada.
+
+01:40.880 --> 01:44.174
+FI3LD está en la web, en iOS y en Android.
+
+01:44.200 --> 01:47.874
+También tiene un navegador
+de escritorio basado en Chromium.
+
+01:48.070 --> 01:52.745
+El siguiente paso es FI3LD OS,
+un sistema operativo basado en Debian.
+
+01:55.210 --> 01:59.100
+FI3LD, files made simple

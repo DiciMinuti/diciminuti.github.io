@@ -1,0 +1,448 @@
+WEBVTT
+
+00:00.240 --> 00:04.560
+Imagine you've got the same document
+open twice, side by side.
+
+00:04.610 --> 00:06.500
+Type a sentence on the left.
+
+00:06.550 --> 00:08.140
+Should it show up on the right?
+
+00:08.835 --> 00:09.917
+Of course.
+
+00:10.152 --> 00:12.100
+Now scroll down on the left.
+
+00:12.150 --> 00:14.104
+Should the other side follow you?
+
+00:14.669 --> 00:15.850
+Probably not.
+
+00:15.900 --> 00:19.969
+The whole point of opening the document
+twice is to look at two different places.
+
+00:20.204 --> 00:22.296
+Okay, here's the tricky one.
+
+00:22.801 --> 00:24.200
+You're writing a talk.
+
+00:24.250 --> 00:27.150
+On the left, you're working
+on the introduction.
+
+00:27.200 --> 00:30.260
+On the right, you're reading
+the closing paragraph.
+
+00:30.310 --> 00:32.903
+You put a big diagram
+into the introduction.
+
+00:33.138 --> 00:34.900
+Should the right side scroll?
+
+00:36.595 --> 00:37.970
+It might have to.
+
+00:38.020 --> 00:40.307
+Just to make it look
+as though nothing moved.
+
+00:41.922 --> 00:45.010
+I'm Diego, the founder
+and developer of FI3LD.
+
+00:45.060 --> 00:48.690
+It's a workspace for writing,
+coding, and organizing files.
+
+00:48.740 --> 00:52.240
+The desktop version is also a browser,
+built on Chromium,
+
+00:52.290 --> 00:54.752
+the open source project
+behind Google Chrome.
+
+00:54.987 --> 00:58.240
+In FI3LD you can rearrange almost
+everything you're working with.
+
+00:58.290 --> 01:01.190
+One of the hardest engineering problems
+I've had to solve
+
+01:01.240 --> 01:05.157
+is making sure that, when you do, you can
+pick up exactly where you left off.
+
+01:05.722 --> 01:07.522
+Let's start with that diagram.
+
+01:09.517 --> 01:11.540
+Halfway down the screen on the right,
+
+01:11.590 --> 01:15.559
+your closing paragraph starts
+with the words, “One last thing.”
+
+01:15.814 --> 01:19.410
+If the diagram on the left pushes
+that sentence down three lines,
+
+01:19.460 --> 01:23.596
+the editor on the right has to scroll
+down three lines just to keep it still.
+
+01:24.001 --> 01:27.010
+Both editors share every change
+to the document.
+
+01:27.060 --> 01:30.923
+Each view keeps its own cursor
+and its own place on the page.
+
+01:31.818 --> 01:34.740
+Suppose you're ready to submit
+your talk to a conference.
+
+01:34.790 --> 01:36.650
+You close the pane on the left.
+
+01:36.700 --> 01:39.260
+The conclusion expands
+to fill the screen.
+
+01:39.495 --> 01:41.065
+Which editor survived?
+
+01:42.160 --> 01:43.880
+The file name can't tell you.
+
+01:43.930 --> 01:47.640
+Even the full address of the document
+is identical on both sides.
+
+01:47.875 --> 01:50.120
+So each pane has its own identity.
+
+01:50.170 --> 01:53.010
+The editor you were using
+on the right can keep running,
+
+01:53.060 --> 01:55.267
+even when there's no longer
+a right side.
+
+01:56.232 --> 01:58.700
+Now open the conference website
+next to your talk
+
+01:58.750 --> 02:00.560
+and start filling in the application.
+
+02:00.610 --> 02:04.030
+Halfway through, you wonder how many times
+you've told the audience,
+
+02:04.080 --> 02:05.364
+“One last thing.”
+
+02:05.829 --> 02:07.440
+Click back into your talk.
+
+02:07.490 --> 02:10.310
+Across the top of the screen
+is a row of cards.
+
+02:10.360 --> 02:13.459
+Each one is a tool for the file
+you're working on.
+
+02:13.784 --> 02:15.280
+Open the Find card.
+
+02:15.330 --> 02:17.130
+Type “one last thing.”
+
+02:17.180 --> 02:19.370
+Then drag the card
+to the edge of the screen
+
+02:19.420 --> 02:21.866
+so you can search and edit side by side.
+
+02:22.691 --> 02:27.400
+In that one drag, the editor has to fit
+your words into a narrower space.
+
+02:27.450 --> 02:29.340
+The website keeps your answers.
+
+02:29.390 --> 02:31.253
+And Find keeps your search.
+
+02:31.746 --> 02:35.050
+All those details the app has to remember
+are part of its state.
+
+02:35.100 --> 02:36.548
+But who remembers what?
+
+02:37.193 --> 02:39.390
+FI3LD knows how to lay out your text.
+
+02:39.440 --> 02:43.100
+It has no idea how the conference
+website remembers your answers.
+
+02:43.150 --> 02:46.803
+So it asks Chromium to resize
+the page that's already running.
+
+02:47.268 --> 02:51.220
+And to keep your search,
+FI3LD moves the actual search box.
+
+02:51.270 --> 02:55.140
+But what happens if its old spot
+disappears before the new one's ready?
+
+02:55.925 --> 02:58.540
+In an earlier version,
+FI3LD kept the tool alive
+
+02:58.590 --> 03:02.237
+in a hidden part of the page
+until it had somewhere to go.
+
+03:04.382 --> 03:06.830
+To keep FI3LD's menus working
+as they moved,
+
+03:06.880 --> 03:09.304
+I ended up changing the browser itself.
+
+03:09.939 --> 03:11.500
+In one desktop build,
+
+03:11.550 --> 03:15.210
+closing the Create menu moved it
+to a hidden part of the page.
+
+03:15.260 --> 03:17.851
+That tiny move could crash the interface.
+
+03:18.746 --> 03:21.530
+Inside Chromium there's
+an engine called Blink.
+
+03:21.580 --> 03:23.420
+Give it the code for a web page,
+
+03:23.470 --> 03:26.490
+and it works out things like
+how wide each paragraph is,
+
+03:26.540 --> 03:30.216
+where the words wrap, and which parts
+of the page need to be drawn.
+
+03:30.451 --> 03:32.820
+In Create, you could click
+a little triangle
+
+03:32.870 --> 03:34.980
+to reveal options for importing code.
+
+03:35.030 --> 03:39.180
+While that section was closed,
+Blink could skip drawing its contents.
+
+03:39.230 --> 03:42.261
+A mechanism called a display lock
+kept track of that.
+
+03:42.496 --> 03:46.430
+When the menu moved, Blink kept
+the styles it had calculated,
+
+03:46.480 --> 03:48.250
+like fonts and colors.
+
+03:48.300 --> 03:50.508
+The menu was still part of the page.
+
+03:50.743 --> 03:53.170
+But the display lock went through
+the usual steps
+
+03:53.220 --> 03:55.340
+for disconnecting and reconnecting.
+
+03:55.390 --> 03:58.993
+And on reconnection, Blink checked
+that all those styles were gone.
+
+03:59.738 --> 04:01.160
+They were still there.
+
+04:01.845 --> 04:05.347
+Two parts of the same engine
+disagreed about what a move meant.
+
+04:06.022 --> 04:09.070
+In FI3LD's copy of Blink,
+I kept the lock alive during a move
+
+04:09.120 --> 04:12.230
+and checked that the element
+was still connected.
+
+04:12.280 --> 04:15.192
+The original check still runs
+on a normal connection.
+
+04:15.737 --> 04:19.520
+In October, the Chromium team
+had explored this problem.
+
+04:19.570 --> 04:21.900
+FI3LD's fix went in a month later.
+
+04:21.950 --> 04:24.860
+That December, Chromium
+took a different approach.
+
+04:24.910 --> 04:27.230
+They skipped both steps during a move.
+
+04:27.280 --> 04:30.157
+FI3LD kept the second,
+and changed what it checked.
+
+04:31.632 --> 04:34.760
+That same section for importing code
+had another problem.
+
+04:34.810 --> 04:37.804
+This one involved the little triangle
+you click to open it.
+
+04:38.339 --> 04:40.180
+For someone using a screen reader,
+
+04:40.230 --> 04:43.080
+the browser builds a separate
+description of the page.
+
+04:43.130 --> 04:46.981
+It includes the name of that section
+and whether it's open or closed.
+
+04:47.216 --> 04:50.220
+Rebuilding that description
+exposed a second bug.
+
+04:50.270 --> 04:53.160
+Removing the triangle sent
+a message to its parent,
+
+04:53.210 --> 04:54.960
+the heading it belonged to.
+
+04:55.010 --> 04:57.316
+By then the heading was already detached.
+
+04:57.551 --> 04:59.890
+The fix was to stop that extra message.
+
+04:59.940 --> 05:02.460
+The parent was already
+handling the update.
+
+05:02.510 --> 05:05.010
+Chromium's developers had made
+the same correction
+
+05:05.060 --> 05:07.313
+in a newer version
+than the one FI3LD used.
+
+05:08.908 --> 05:11.430
+So how do you check
+that the whole thing works?
+
+05:11.985 --> 05:15.070
+We put a tiny web page
+next to a collapsed section,
+
+05:15.120 --> 05:16.380
+type into the page,
+
+05:16.430 --> 05:18.610
+and make the browser
+build that description
+
+05:18.660 --> 05:20.315
+before we move the two together.
+
+05:20.550 --> 05:24.270
+While they're hidden, the controls
+disappear from that description.
+
+05:24.320 --> 05:27.380
+Bring them back,
+and the section reads as closed.
+
+05:27.430 --> 05:29.892
+Click once, and it reads as open.
+
+05:30.127 --> 05:31.870
+The description was rebuilt.
+
+05:31.920 --> 05:34.020
+The page loaded just once.
+
+05:34.070 --> 05:38.180
+We checked it was the very same document,
+with the text still there.
+
+05:38.230 --> 05:41.137
+Removing the group for good
+did disconnect the page.
+
+05:43.182 --> 05:44.570
+Back to your talk.
+
+05:44.620 --> 05:48.210
+You've added the diagram.
+You've moved the form out of the way.
+
+05:48.260 --> 05:52.414
+And halfway down the screen,
+right where you left it, is that sentence.
+
+05:53.189 --> 05:54.501
+“One last thing.”
+
+05:55.676 --> 05:58.370
+You get to keep thinking about
+how to finish your talk.
+
+05:58.420 --> 06:00.530
+And that's what I love
+about this problem.
+
+06:00.580 --> 06:02.370
+When you get the engineering right,
+
+06:02.420 --> 06:05.206
+all anyone sees is a sentence
+that didn't move.

@@ -89,6 +89,18 @@ svg { flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.65; stro
 .actions .out { padding: 0 18px; border-radius: 8px; background: var(--ink); color: var(--paper) }
 .actions .out:hover { background: var(--accent); text-decoration: none }
 .film:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .23em }
+.films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-bottom: clamp(42px, 5vw, 72px) }
+.movie { scroll-margin-top: 24px }
+.movie .section-head { margin-bottom: 12px }
+.player { position: relative }
+.play { position: absolute; inset: 0; border-radius: 12px; display: flex; justify-content: flex-end; align-items: flex-end; padding: 4% }
+.play svg { width: clamp(42px, 4vw, 56px); height: auto; border-radius: 50%; background: #101417e6; stroke: none; fill: white; box-shadow: 0 2px 8px #0002 }
+.play:is(:hover, :focus-visible) svg { background: white; fill: var(--ink) }
+.movie video { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #101417 }
+@media (max-width: 760px) {
+  .films { grid-template-columns: 1fr; gap: 28px }
+  .movie video { border-radius: 8px }
+}
 .screen { display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 3px #261d1114, 0 12px 30px -12px #261d113f; transition: box-shadow .22s }
 .screen img { display: block; width: 100%; height: auto }
 .screen:hover { box-shadow: 0 3px 4px #261d1118, 0 15px 32px -9px #261d1159 }
@@ -196,7 +208,7 @@ dialog a { margin-top: 24px; font-weight: 600; text-decoration: underline; text-
   .intro h1, :lang(es) .intro h1 { font-size: clamp(37px, 10.2vw, 55px); line-height: 1.05; max-width: 12em; text-wrap: balance }
   .intro p { margin-top: 18px; font-size: 16px; line-height: 1.47 }
   .section-head { margin-bottom: 16px }
-  .section-head span { display: none }
+  #projects .section-head span { display: none }
   .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px }
   .project h3 { margin-top: 14px; gap: 7px }
   .shelf li:last-child { grid-column: 1/-1 }

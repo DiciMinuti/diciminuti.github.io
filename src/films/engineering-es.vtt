@@ -1,0 +1,447 @@
+WEBVTT
+
+00:00.243 --> 00:02.630
+Imagina que abres el mismo documento
+dos veces,
+
+00:02.670 --> 00:04.030
+una al lado de la otra.
+
+00:04.070 --> 00:06.050
+Si escribes una frase a la izquierda,
+
+00:06.090 --> 00:08.168
+¿debería aparecer también a la derecha?
+
+00:08.948 --> 00:10.109
+Claro.
+
+00:10.229 --> 00:12.140
+Ahora baja un poco por la izquierda.
+
+00:12.180 --> 00:13.986
+¿Debería bajar también la derecha?
+
+00:14.708 --> 00:16.890
+En principio, no. Lo abres dos veces
+
+00:16.930 --> 00:19.925
+para poder ver dos partes
+distintas del documento.
+
+00:20.394 --> 00:21.951
+Y ahora viene lo difícil.
+
+00:22.855 --> 00:24.600
+Estás preparando una charla.
+
+00:24.640 --> 00:27.050
+A la izquierda escribes la introducción
+
+00:27.090 --> 00:29.610
+y a la derecha repasas el último párrafo.
+
+00:29.650 --> 00:32.831
+Y se te ocurre añadir
+un diagrama a la introducción.
+
+00:33.139 --> 00:34.934
+¿Y la derecha? ¿Baja?
+
+00:36.598 --> 00:40.336
+Puede que sí. Justo para que parezca
+que nada se ha movido.
+
+00:41.784 --> 00:44.230
+Soy Diego, fundador
+y desarrollador de FI3LD.
+
+00:44.270 --> 00:46.280
+Es un espacio de trabajo para escribir,
+
+00:46.320 --> 00:47.970
+programar y organizar archivos.
+
+00:48.010 --> 00:50.380
+La versión de escritorio
+es también un navegador.
+
+00:50.420 --> 00:51.740
+Está basado en Chromium,
+
+00:51.780 --> 00:54.784
+el proyecto de código abierto
+que hay detrás de Google Chrome.
+
+00:55.355 --> 00:58.940
+En FI3LD puedes cambiar de sitio
+casi todo lo que ves en pantalla.
+
+00:58.980 --> 01:01.640
+Uno de los mayores retos
+ha sido conseguir que,
+
+01:01.680 --> 01:04.456
+al hacerlo, puedas seguir
+justo donde lo dejaste.
+
+01:05.852 --> 01:07.297
+Volvamos al diagrama.
+
+01:09.685 --> 01:13.690
+A media altura, a la derecha,
+lees «One last thing».
+
+01:13.730 --> 01:15.258
+Una última cosa.
+
+01:15.934 --> 01:18.720
+Si el diagrama empuja esa frase
+tres líneas hacia abajo,
+
+01:18.760 --> 01:21.410
+el editor de la derecha
+tiene que avanzar tres líneas
+
+01:21.450 --> 01:23.391
+para que la frase se quede en su sitio.
+
+01:24.078 --> 01:27.140
+Los dos editores comparten
+los cambios del documento.
+
+01:27.180 --> 01:30.805
+Pero cada uno tiene su propio cursor
+y recuerda por dónde ibas.
+
+01:31.906 --> 01:35.080
+Ya tienes la charla lista
+para enviarla a un congreso.
+
+01:35.120 --> 01:39.119
+Cierras el panel izquierdo
+y la conclusión ocupa toda la pantalla.
+
+01:39.631 --> 01:40.828
+¿Qué editor queda?
+
+01:42.246 --> 01:44.220
+El nombre del archivo no te lo dice.
+
+01:44.260 --> 01:47.503
+Hasta la dirección del documento
+es la misma en ambos lados.
+
+01:48.013 --> 01:50.850
+Por eso cada panel tiene
+un identificador propio.
+
+01:50.890 --> 01:55.026
+El editor de la derecha sigue funcionando
+aunque ya no haya una derecha.
+
+01:56.363 --> 01:58.860
+Abres la web del congreso
+junto a la charla
+
+01:58.900 --> 02:01.260
+y empiezas a rellenar el formulario.
+
+02:01.300 --> 02:03.630
+A mitad, te preguntas cuántas veces
+
+02:03.670 --> 02:05.378
+has dicho «una última cosa».
+
+02:05.881 --> 02:08.780
+Vuelves a la charla.
+Arriba hay una fila de tarjetas.
+
+02:08.820 --> 02:10.630
+Cada una te da una herramienta
+
+02:10.670 --> 02:13.390
+para trabajar con el archivo
+que tienes abierto.
+
+02:13.864 --> 02:17.280
+Abres la tarjeta de búsqueda
+y escribes «one last thing».
+
+02:17.320 --> 02:19.540
+La arrastras al borde de la pantalla
+
+02:19.580 --> 02:21.742
+para poder buscar y editar a la vez.
+
+02:22.695 --> 02:26.940
+Con ese gesto, el editor tiene
+que encajar el texto en menos espacio.
+
+02:26.980 --> 02:28.750
+La web conserva tus respuestas
+
+02:28.790 --> 02:31.280
+y la tarjeta, lo que estabas buscando.
+
+02:31.904 --> 02:34.880
+Todo eso que hay que recordar
+forma parte del estado.
+
+02:34.920 --> 02:36.268
+¿Y quién recuerda qué?
+
+02:37.350 --> 02:39.010
+FI3LD sabe distribuir el texto,
+
+02:39.050 --> 02:42.200
+pero no sabe cómo guarda
+tus respuestas la web del congreso.
+
+02:42.240 --> 02:43.640
+Así que le pide a Chromium
+
+02:43.680 --> 02:46.525
+que cambie el tamaño
+de la página que ya está abierta.
+
+02:47.470 --> 02:51.300
+Para conservar la búsqueda,
+FI3LD mueve el propio cuadro de texto.
+
+02:51.340 --> 02:54.770
+¿Y si su sitio desaparece antes
+de que el nuevo esté listo?
+
+02:55.998 --> 02:58.940
+En una versión anterior,
+FI3LD mantenía la herramienta
+
+02:58.980 --> 03:02.125
+en una zona oculta de la página
+hasta poder colocarla.
+
+03:04.475 --> 03:07.050
+Para que los menús siguieran
+funcionando al moverlos,
+
+03:07.090 --> 03:09.152
+acabé modificando el propio navegador.
+
+03:10.020 --> 03:11.490
+En una versión de escritorio,
+
+03:11.530 --> 03:15.080
+cerrar el menú Crear lo llevaba
+a una zona oculta de la página.
+
+03:15.120 --> 03:17.725
+Solo con eso podía
+bloquearse toda la interfaz.
+
+03:19.015 --> 03:21.650
+Dentro de Chromium hay
+un motor llamado Blink.
+
+03:21.690 --> 03:23.480
+A partir del código de una web,
+
+03:23.520 --> 03:25.430
+calcula el ancho de cada párrafo,
+
+03:25.470 --> 03:27.360
+dónde hay que cortar las líneas
+
+03:27.400 --> 03:29.713
+y qué partes de la página hay que dibujar.
+
+03:30.471 --> 03:32.620
+En Crear, al pulsar un triángulo,
+
+03:32.660 --> 03:35.340
+aparecían las opciones
+para importar código.
+
+03:35.380 --> 03:36.860
+Con la sección cerrada,
+
+03:36.900 --> 03:39.770
+Blink podía saltarse
+el dibujo de esos campos.
+
+03:39.810 --> 03:42.255
+Para eso usaba un mecanismo de bloqueo.
+
+03:42.526 --> 03:46.770
+Al mover el menú, Blink conservaba
+los estilos que ya había calculado,
+
+03:46.810 --> 03:48.700
+como las fuentes y los colores.
+
+03:48.740 --> 03:50.483
+El menú seguía en la página.
+
+03:50.889 --> 03:54.960
+Pero el bloqueo seguía los pasos
+habituales de desconexión y reconexión.
+
+03:55.000 --> 03:58.736
+Y al reconectar, Blink comprobaba
+que ya no quedase ningún estilo.
+
+03:59.838 --> 04:01.028
+Y ahí seguían.
+
+04:01.871 --> 04:05.330
+Dos partes del motor entendían
+«mover» de forma distinta.
+
+04:06.098 --> 04:09.110
+En el Blink de FI3LD mantuve
+el bloqueo al mover el menú
+
+04:09.150 --> 04:11.740
+y comprobé que el elemento
+seguía conectado.
+
+04:11.780 --> 04:15.074
+Para las conexiones normales
+dejé la comprobación original.
+
+04:15.737 --> 04:19.210
+En octubre, el equipo de Chromium
+ya había estudiado el problema.
+
+04:19.250 --> 04:21.900
+Un mes después incorporé
+la solución a FI3LD.
+
+04:21.940 --> 04:24.350
+En diciembre, Chromium optó por otra vía.
+
+04:24.390 --> 04:26.940
+Al mover un elemento
+se saltan los dos pasos.
+
+04:26.980 --> 04:30.194
+En FI3LD mantuve el segundo
+y cambié lo que se comprueba.
+
+04:31.693 --> 04:34.110
+En esa misma sección había otro problema.
+
+04:34.150 --> 04:37.718
+¿Te acuerdas del triángulo
+que había que pulsar para abrirla?
+
+04:38.512 --> 04:40.380
+Para quien usa un lector de pantalla,
+
+04:40.420 --> 04:43.160
+el navegador crea
+una descripción de la página.
+
+04:43.200 --> 04:46.669
+Incluye el nombre de la sección
+y si está abierta o cerrada.
+
+04:47.216 --> 04:50.260
+Al reconstruir esa descripción
+aparecía el segundo fallo.
+
+04:50.300 --> 04:52.600
+Al quitar el triángulo,
+se enviaba un aviso
+
+04:52.640 --> 04:54.950
+al elemento que lo contenía,
+el encabezado.
+
+04:54.990 --> 04:57.353
+Pero el encabezado
+ya se había desconectado.
+
+04:57.582 --> 04:59.550
+La solución fue suprimir ese aviso.
+
+04:59.590 --> 05:02.260
+El encabezado ya se ocupaba
+de la actualización.
+
+05:02.300 --> 05:04.700
+El equipo de Chromium
+ya lo había corregido
+
+05:04.740 --> 05:07.287
+en una versión posterior
+a la que usaba FI3LD.
+
+05:09.078 --> 05:11.125
+¿Cómo comprobamos que todo funciona?
+
+05:11.985 --> 05:14.820
+Ponemos una página web
+junto a una sección cerrada.
+
+05:14.860 --> 05:16.210
+Escribimos en la página
+
+05:16.250 --> 05:18.890
+y hacemos que el navegador
+genere la descripción
+
+05:18.930 --> 05:20.357
+antes de moverlas juntas.
+
+05:20.687 --> 05:24.610
+Mientras están ocultas, los controles
+desaparecen de la descripción.
+
+05:24.650 --> 05:27.450
+Al volver, la sección figura como cerrada.
+
+05:27.490 --> 05:29.652
+Hacemos clic y figura como abierta.
+
+05:30.170 --> 05:32.020
+La descripción se ha reconstruido.
+
+05:32.060 --> 05:34.170
+La página solo se ha cargado una vez.
+
+05:34.210 --> 05:38.080
+Comprobamos que sigue siendo el mismo
+documento y que el texto sigue ahí.
+
+05:38.120 --> 05:41.087
+Al eliminar el grupo,
+la página sí se desconecta.
+
+05:43.338 --> 05:44.740
+Volvamos a la charla.
+
+05:44.780 --> 05:48.380
+Ya has añadido el diagrama
+y has apartado el formulario.
+
+05:48.420 --> 05:52.136
+Y a media altura, justo donde la dejaste,
+sigue esa frase.
+
+05:53.206 --> 05:54.503
+Una última cosa.
+
+05:55.845 --> 05:58.540
+Tú puedes seguir pensando
+en cómo acabar la charla.
+
+05:58.580 --> 06:00.810
+Y eso es lo que más me gusta de este reto.
+
+06:00.850 --> 06:02.460
+Cuando la ingeniería funciona,
+
+06:02.500 --> 06:05.142
+lo único que ves es una frase
+que no se ha movido.

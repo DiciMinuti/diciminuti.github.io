@@ -11,6 +11,31 @@ const demoFrames = new Map<string, HTMLIFrameElement>()
 let active = -1
 let homeScroll = 0
 
+const films = document.querySelectorAll('video')
+function playFilm(film: HTMLVideoElement) {
+  film.controls = true
+  film.parentElement!.querySelector('button')!.hidden = true
+  film.focus({ preventScroll: true })
+  void film.play().catch(() => { /* Keep native controls available if playback is blocked. */ })
+}
+
+for (const film of films) {
+  const button = film.parentElement!.querySelector('button')!
+  film.controls = false
+  button.hidden = false
+  button.addEventListener('click', () => playFilm(film))
+  film.addEventListener('play', () => {
+    for (const other of films) if (other !== film) other.pause()
+  })
+}
+
+home.querySelector<HTMLAnchorElement>('.film')!.addEventListener('click', event => {
+  if (!localClick(event)) return
+  event.preventDefault()
+  films[0].scrollIntoView({ block: 'center' })
+  playFilm(films[0])
+})
+
 function render() {
   const index = list.findIndex(p => '#' + p.id === location.hash)
   if (index === active) return
@@ -22,6 +47,7 @@ function render() {
   }
   if (active < 0) homeScroll = scrollY
   active = index
+  if (index >= 0) films.forEach(film => film.pause())
   home.hidden = index >= 0
   viewer.hidden = index < 0
   if (index < 0) {

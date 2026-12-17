@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00.320 --> 00:05.006
+In FI3LD, you can write, code,
+and organize your files in one place.
+
+00:06.000 --> 00:08.113
+Let’s plan a trip to Japan.
+
+00:08.360 --> 00:13.074
+My notes include the itinerary
+and a PDF of the train schedule.
+
+00:13.120 --> 00:18.704
+To see both at once, I drag the PDF card
+to the edge of the screen and let go.
+
+00:18.750 --> 00:20.714
+The train leaves at nine fifteen.
+
+00:20.740 --> 00:22.645
+I’ll add that to my notes.
+
+00:23.983 --> 00:28.005
+You can work on up to four files at once,
+each in its own pane.
+
+00:28.800 --> 00:32.695
+The map shows how your files
+fit together, starting at Home.
+
+00:33.140 --> 00:37.277
+Under Trip to Japan,
+I open Images, and there’s Mount Fuji.
+
+00:38.490 --> 00:40.386
+Here’s the website for the trip.
+
+00:40.412 --> 00:43.426
+I’ll change the heading right in the HTML.
+
+00:44.670 --> 00:48.818
+I open the preview, and there’s
+the new heading, Japan by train.
+
+00:50.470 --> 00:54.264
+FI3LD uses Git for version control,
+even for your notes.
+
+00:54.310 --> 00:57.844
+I’ll commit the itinerary
+to save the plan as it is.
+
+00:57.900 --> 00:59.744
+What if we stop in Nara?
+
+00:59.770 --> 01:04.389
+I’ll create a branch to try that route
+without changing the original plan.
+
+01:05.200 --> 01:07.624
+What time was that train to Kyoto?
+
+01:08.130 --> 01:10.264
+I can ask the AI agent.
+
+01:10.290 --> 01:13.035
+The conversation stays with the itinerary.
+
+01:14.460 --> 01:18.904
+End-to-end encryption will protect
+the contents of your private files,
+
+01:18.950 --> 01:21.908
+including attachments
+and earlier versions.
+
+01:24.010 --> 01:27.453
+On my phone, the controls
+are right under my thumb.
+
+01:27.920 --> 01:30.353
+I can tap here to center the title.
+
+01:31.260 --> 01:34.044
+On the Home screen,
+you can use your own photo
+
+01:34.070 --> 01:36.544
+or choose an interactive wallpaper.
+
+01:36.780 --> 01:39.338
+Watch the cat’s eyes follow the moth.
+
+01:40.880 --> 01:44.274
+FI3LD has a web app,
+apps for iOS and Android,
+
+01:44.300 --> 01:47.099
+and a desktop browser built on Chromium.
+
+01:48.070 --> 01:52.491
+Next comes FI3LD OS,
+an operating system built on Debian.
+
+01:55.210 --> 01:59.100
+FI3LD, files made simple

@@ -6,7 +6,21 @@ const left = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"
 const info = '<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 14v-4h-1m1-3.5v-.2"/></svg>'
 const close = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M5 15 15 5"/></svg>'
 const external = (url, title) => '<a class="out" href="' + url + '" target="_blank" rel="noopener noreferrer">' + title + arrow + '</a>'
-const video = 'https://www.linkedin.com/feed/update/urn:li:activity:'
+function player(id, title, duration, language, image) {
+  return `<div class="movie" id="${id}">
+    <div class="section-head"><h2 id="${id}-title">${title}</h2><span>${duration}</span></div>
+    <div class="player">
+      <button type="button" class="play" hidden aria-label="${language === 'es' ? 'Reproducir' : 'Play'} · ${title}">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z"/></svg>
+      </button>
+      <video controls playsinline preload="none" aria-labelledby="${id}-title" poster="/films/${id}.${image}" src="/films/${id}.mp4">
+        <track kind="captions" src="/films/${id}.vtt" srclang="${language}" label="${language === 'es' ? 'Español' : 'English'}">
+        <a href="/films/${id}.mp4">${title}</a>
+      </video>
+    </div>
+  </div>`
+}
+
 const ruleOne = 'https://rule-one-portfolio.vercel.app/'
 const play = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M8.2 6.3 14 10l-5.8 3.7z" fill="currentColor" stroke="none"/></svg>'
 const en = {
@@ -19,7 +33,7 @@ const en = {
   workspace: 'A trip itinerary and train ticket beside the project map in FI3LD.',
   research: 'The company analysis screen in Rule One Portfolio.',
   ruleOne: 'A local-first research app for comparing companies and saving valuation notes.',
-  film: '7539004288933490689',
+  demo: 'FI3LD in action', engineering: 'How I built it',
   source: 'Source', read: 'Read the code', portfolio: 'Site source', back: 'All projects',
   previous: 'Previous project', next: 'Next project', guide: 'Guide', help: 'How to use this demo',
   close: 'Close guide', try: 'Try it', design: 'How it works', view: 'View on GitHub',
@@ -36,7 +50,7 @@ const es = {
   workspace: 'Un itinerario y un billete de tren junto al mapa del proyecto en FI3LD.',
   research: 'La pantalla de análisis de empresas en Rule One Portfolio.',
   ruleOne: 'Una aplicación para comparar empresas y guardar notas de valoración en tu dispositivo.',
-  film: '7539003520050569216',
+  demo: 'FI3LD en acción', engineering: 'Cómo lo desarrollé',
   source: 'Código', read: 'Ver el código', portfolio: 'Código de la web', back: 'Proyectos',
   previous: 'Proyecto anterior', next: 'Proyecto siguiente', guide: 'Guía', help: 'Cómo usar esta demo',
   close: 'Cerrar la guía', try: 'Pruébalo', design: 'Cómo funciona', view: 'Ver en GitHub',
@@ -112,12 +126,16 @@ export function page(lang, version) {
           <p>${t.intro}</p>
           <div class="actions">
             ${external(fi3ld, t.open)}
-            <a class="film" href="${video+t.film}/" target="_blank" rel="noopener noreferrer">${play}${t.watch}</a>
+            <a class="film" href="#demo-${lang}">${play}${t.watch}</a>
           </div>
         </div>
         <a class="screen" href="${fi3ld}" target="_blank" rel="noopener noreferrer" aria-label="${t.open}">
           <img alt="${t.workspace}" width="1200" height="630" src="/fi3ld.png" fetchpriority="high">
         </a>
+      </div>
+      <div class="films">
+        ${player('demo-' + lang, t.demo, '2:00', lang, 'jpg')}
+        ${player('engineering-' + lang, t.engineering, '6:06', lang, 'png')}
       </div>
       <section id="projects" aria-labelledby="gallery-title">
         <div class="section-head"><h2 id="gallery-title">${t.section}</h2><span>${t.action}</span></div>

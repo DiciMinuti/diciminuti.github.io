@@ -14,7 +14,7 @@ try {
       .container {width: 85%}
       .masthead {min-height: 65px}
       .identity img, nav, .actions, .section-head span, .project svg,
-      .project span, .work, footer {display: none}
+      .project span, .films, .work, footer {display: none}
       .identity span {display:flex;align-items:baseline;gap:15px}
       .identity strong {font-size:23px}
       .identity small {font-size:18px}

@@ -63,8 +63,16 @@ async function checkScreens(page, lang) {
   const demos = await projects.boundingBox()
   assert.ok(feature.y + feature.height <= demos.y && demos.y + demos.height <= other.y)
   assert.ok(feature.width > other.width)
-  const film = lang === 'es' ? '7539003520050569216' : '7539004288933490689'
-  assert.equal(await page.locator('.film').getAttribute('href'), 'https://www.linkedin.com/feed/update/urn:li:activity:' + film + '/')
+  assert.equal(await page.locator('.film').getAttribute('href'), '#demo-' + lang)
+  const movies = page.locator('.films video')
+  assert.deepEqual(await movies.evaluateAll(nodes => nodes.map(v => [
+    v.getAttribute('src'), v.preload, v.querySelector('track').srclang,
+  ])), [
+    ['/films/demo-' + lang + '.mp4', 'none', lang],
+    ['/films/engineering-' + lang + '.mp4', 'none', lang],
+  ])
+  const row = await page.locator('.films').boundingBox()
+  assert.ok(feature.y + feature.height <= row.y && row.y + row.height <= demos.y)
   for (const link of [fi3ld, ruleOne]) {
     assert.equal(await link.getAttribute('target'), '_blank')
     await link.click({ trial: true })

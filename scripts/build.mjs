@@ -1,6 +1,6 @@
 import { build } from 'esbuild'
 import { createHash } from 'node:crypto'
-import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { cp, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { packages } from './paths.mjs'
 import { covers } from './covers.mjs'
@@ -16,6 +16,7 @@ for (const project of projects) {
 
 await rm('dist', { recursive: true, force: true })
 await mkdir('dist/es', { recursive: true })
+await cp('src/films', 'dist/films', { recursive: true })
 const fonts = ['@fontsource-variable/dm-sans', '@fontsource/instrument-serif']
 const files = [
   ['node_modules/' + fonts[0] + '/files/dm-sans-latin-standard-normal.woff2', 'dm.woff2'],
